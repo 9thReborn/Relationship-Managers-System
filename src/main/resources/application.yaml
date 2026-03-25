@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: workflow-automation
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:h2:file:./data/testdb
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        hbm2ddl:
+          auto: update
+  h2:
+    console:
+      enabled: true
+server:
+  port: 8082

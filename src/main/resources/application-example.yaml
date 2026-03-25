@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: workflow-automation
+  datasource:
+    url: ${DB_URL}
+    driver-class-name: org.h2.Driver
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        hbm2ddl:
+          auto: update
+  h2:
+    console:
+      enabled: true
+server:
+  port: ${PORT:8080}
+default:
+  country:
+    value: ${YOUR_DEFAULT_COUNTRY}
+secret:
+  key: ${SECRET_KEY}
+security:
+  jwt:
+    secret: ${YOUR_JWT_SECRET}
+    expiration: ${YOUR_JWT_EXPIRATION_IN_MS}
